@@ -1,0 +1,7 @@
+pytest-homeassistant-custom-component==0.13.375
+pytest-xdist
+# The test package does not pin these. Versions from package_constraints.txt of
+# the Home Assistant release above; update them together.
+bleak==3.0.2
+dbus-fast==5.0.22
+habluetooth==7.1.2

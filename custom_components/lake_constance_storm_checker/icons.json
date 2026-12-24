@@ -1,0 +1,74 @@
+{
+  "entity": {
+    "sensor": {
+      "west_status": {
+        "default": "mdi:weather-windy"
+      },
+      "west_wind_beaufort": {
+        "default": "mdi:windsock"
+      },
+      "center_status": {
+        "default": "mdi:weather-windy"
+      },
+      "center_wind_beaufort": {
+        "default": "mdi:windsock"
+      },
+      "east_status": {
+        "default": "mdi:weather-windy"
+      },
+      "east_wind_beaufort": {
+        "default": "mdi:windsock"
+      },
+      "water_level": {
+        "default": "mdi:waves"
+      },
+      "water_level_trend": {
+        "default": "mdi:waves-arrow-up"
+      },
+      "water_level_history": {
+        "default": "mdi:chart-line"
+      },
+      "water_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "visibility": {
+        "default": "mdi:eye"
+      },
+      "forecast": {
+        "default": "mdi:calendar-week"
+      }
+    },
+    "binary_sensor": {
+      "west_warning": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-windy"
+        }
+      },
+      "center_warning": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-windy"
+        }
+      },
+      "east_warning": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-windy"
+        }
+      },
+      "storm_warning": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-lightning"
+        }
+      },
+      "strong_wind_warning": {
+        "default": "mdi:weather-sunny",
+        "state": {
+          "on": "mdi:weather-windy"
+        }
+      }
+    }
+  }
+}

@@ -1,188 +1,81 @@
+<img src="custom_components/lake_constance_storm_checker/brand/icon.png" width="96" alt="">
+
 # Lake Constance Storm Checker
 
-![Lake Constance Storm Checker](custom_components/lake_constance_storm_checker/icon.png)
-
-A Home Assistant custom component for monitoring storm warnings for Lake Constance (Bodensee) areas. This integration connects to the Lake Constance Storm Checker API to provide real-time storm warning information for the West, Center, and East areas of Lake Constance.
-
-## Features
-
-- **Real-time Monitoring**: Automatically polls the API every 5 minutes (configurable)
-- **Multiple Sensors**: Status sensors for each area (West, Center, East)
-- **Binary Sensors**: Warning indicators for each area and global warnings
-- **Custom Names**: Option to customize area names
-- **Manual Refresh**: Service to manually refresh data
-- **Area Status Service**: Get current status for specific areas
-- **German & English Support**: Full translation support
-- **Secure Configuration**: Secure storage of API credentials
+Home Assistant integration for Lake Constance (Bodensee): official strong wind and storm warnings for the areas West, Center and East, plus wind, water level, water temperature and visibility. No account, address or key needed.
 
 ## Installation
 
-### HACS (Recommended)
+Requires Home Assistant 2026.3 or newer and [HACS](https://hacs.xyz).
 
-1. Add this repository to HACS as a custom repository
-2. Install the integration through HACS
-3. Restart Home Assistant
-4. Add the integration through the UI
+1. HACS → menu (⋮) → *Custom repositories* → add `https://github.com/mepruegel/hacs_lakeConstanceStormWarnings` as type *Integration*.
+2. Download *Lake Constance Storm Checker* and restart Home Assistant.
+3. *Settings → Devices & services → Add integration → Lake Constance Storm Checker*.
 
-### Manual Installation
-
-1. Download or clone this repository
-2. Copy the `custom_components/lake_constance_storm_checker` folder to your Home Assistant `custom_components` directory
-3. Restart Home Assistant
-4. Add the integration through the UI
-
-## Configuration
-
-### UI Configuration (Recommended)
-
-1. Go to **Settings** → **Devices & Services**
-2. Click **Add Integration**
-3. Search for "Lake Constance Storm Checker"
-4. Enter your configuration:
-   - **Base URL**: The API base URL (e.g., `https://your-api-endpoint.com`)
-   - **API Code**: Your authentication code for the API
-5. Configure additional options:
-   - **Update Interval**: How often to poll the API (default: 300 seconds)
-   - **Custom Names**: Optional custom names for each area
-
-### YAML Configuration
-
-```yaml
-# Example configuration.yaml entry
-lake_constance_storm_checker:
-  base_url: "https://your-api-endpoint.com"
-  api_code: "your-api-code-here"
-  scan_interval: 300  # 5 minutes
-  custom_names:
-    west: "Bodensee West"
-    center: "Bodensee Mitte"
-    east: "Bodensee Ost"
-```
+The only question is an optional **weather entity**. It provides the four-day forecast for a display and must support daily forecasts. You can change it later with *Configure*.
 
 ## Entities
 
-### Sensors
+The entity ids are the same in every language, so displays and automations can rely on them.
 
-The integration creates the following sensors:
+| Entity | Value |
+|---|---|
+| `sensor.lake_constance_{west,center,east}_status` | `noWarning`, `StrongWindWarning`, `StormWarning` or `UnknownStatus`; during a warning with details such as `gusts` and `since` as attributes |
+| `binary_sensor.lake_constance_{west,center,east}_warning` | on during any warning in the area |
+| `binary_sensor.lake_constance_storm_warning`, `…_strong_wind_warning` | on if at least one area has this warning |
+| `sensor.lake_constance_last_update` | when the warnings were last checked |
+| `sensor.lake_constance_{west,center,east}_wind_speed`, `…_wind_gust` | km/h |
+| `sensor.lake_constance_{west,center,east}_wind_beaufort`, `…_wind_direction` | Beaufort, degrees |
+| `sensor.lake_constance_water_level` | Konstanz gauge in cm |
+| `sensor.lake_constance_water_level_trend` | change in cm since the latest midnight value (attribute `reference_at`) |
+| `sensor.lake_constance_water_level_history` | midnight values of up to 30 days, oldest first: `cm:285,285,284` |
+| `sensor.lake_constance_water_temperature` | °C, Lindau |
+| `sensor.lake_constance_visibility` | km, Konstanz |
+| `sensor.lake_constance_forecast` | only with a weather entity, see below |
 
-- `sensor.lake_constance_west_status` - Warning level for West area
-- `sensor.lake_constance_center_status` - Warning level for Center area
-- `sensor.lake_constance_east_status` - Warning level for East area
-- `sensor.lake_constance_last_update` - Last update timestamp
+If the data is outdated, the status is `UnknownStatus` and the warning binary sensors are `unknown`. **Neither means that there is no warning.** Measurements without a current value are unavailable.
 
-### Binary Sensors
+### Forecast format
 
-- `binary_sensor.lake_constance_west_warning` - True if any warning active in West
-- `binary_sensor.lake_constance_center_warning` - True if any warning active in Center
-- `binary_sensor.lake_constance_east_warning` - True if any warning active in East
-- `binary_sensor.lake_constance_storm_warning` - True if any area has storm warning
-- `binary_sensor.lake_constance_strong_wind_warning` - True if any area has strong wind warning
+Up to four days separated by `|`, each `name,condition,high,low,detail` in °C, with German texts:
 
-## Warning Levels
+```
+HEUTE,rainy,8,3,W 5 Bft · 22 mm|FREITAG,cloudy,6,1,SW 3 Bft
+```
 
-The API returns the following warning levels:
-
-- `noWarning` - No storm warning active (🟢)
-- `StrongWindWarning` - Strong wind warning active (🟡)
-- `StormWarning` - Storm warning active (🔴)
-- `UnknownStatus` - Unknown status (⚪)
-- `NoData` - No data available (⚪)
-- `Error` - Error occurred (🔴)
-
-## Services
-
-### Refresh Data
-
-Manually refresh the storm warning data:
+## Use with ESPHome
 
 ```yaml
-service: lake_constance_storm_checker.refresh
+text_sensor:
+  - platform: homeassistant
+    id: warning_west
+    entity_id: sensor.lake_constance_west_status
 ```
 
-### Get Area Status
+If you rename an entity in Home Assistant, change its name here as well.
 
-Get the current status for a specific area:
+## Updating from 0.0.7
 
-```yaml
-service: lake_constance_storm_checker.get_area_status
-data:
-  area: west  # Options: west, center, east
-```
+Install the update and restart. Entities, their names and their states stay as they are; the address and API code are removed because they are no longer needed. Two things changed:
 
-## API Details
+- With outdated data the warning binary sensors are now `unknown` instead of `off`.
+- The attribute `full_data` is gone. Use *Download diagnostics* instead.
 
-The integration connects to the Lake Constance Storm Checker API using the following endpoint:
+## Sources
 
-```
-GET /api/get-latest-status?code={CODE}&partitionKey=lakeConstance&simple=true
-```
+Deutscher Wetterdienst (DWD), Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) via PEGELONLINE, Gewässerkundlicher Dienst Bayern.
 
-### Response Format
-
-```json
-{
-  "partitionKey": "lakeConstance",
-  "timestamp": "2025-01-20T17:27:14+0200",
-  "west": "noWarning",
-  "center": "StrongWindWarning",
-  "east": "StormWarning"
-}
-```
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Connection Error**: Check your base URL and internet connection
-2. **Authentication Error**: Verify your API code is correct
-3. **No Data**: The API might be temporarily unavailable
-4. **Invalid Response**: The API response format might have changed
-
-### Debug Logging
-
-To enable debug logging, add this to your `configuration.yaml`:
-
-```yaml
-logger:
-  default: info
-  logs:
-    custom_components.lake_constance_storm_checker: debug
-```
-
-### Manual API Test
-
-You can test the API manually using curl:
-
-```bash
-curl "https://your-api-endpoint.com/api/get-latest-status?code=YOUR_API_CODE&partitionKey=lakeConstance&simple=true"
-```
+This is not an official warning service. On the water, the storm warning lights and the announcements of the authorities apply.
 
 ## Development
 
-### Local Development
+Home Assistant cannot be tested natively on Windows, so the tests run in Docker:
 
-1. Clone this repository
-2. Install development dependencies: `pip install -r requirements-dev.txt`
-3. Run tests: `pytest`
-4. Run linting: `pre-commit run --all-files`
-
-### Contributing
-
-1. Fork this repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+```
+docker build -t lcsc-test -f tests/Dockerfile .
+docker run --rm -v "${PWD}:/src" lcsc-test
+```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Support
-
-For support and questions:
-
-1. Check the [troubleshooting section](#troubleshooting)
-2. Search existing [issues](../../issues)
-3. Create a new issue with detailed information
-
+MIT, see [LICENSE](LICENSE).

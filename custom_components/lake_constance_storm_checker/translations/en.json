@@ -2,22 +2,125 @@
   "config": {
     "step": {
       "user": {
-        "title": "Lake Constance Storm Checker",
-        "description": "Configure the Lake Constance Storm Checker integration.",
+        "title": "Lake Constance storm warnings",
+        "description": "Warnings and measurements need no configuration.",
         "data": {
-          "base_url": "Base URL",
-          "api_code": "API Code"
+          "weather_entity": "Weather entity (optional)"
+        },
+        "data_description": {
+          "weather_entity": "Provides the four-day forecast for a display. It must support daily forecasts. Leave empty if you do not need a forecast."
         }
       }
     },
     "error": {
-      "cannot_connect": "Failed to connect to the API. Please check the base URL and API code.",
-      "invalid_auth": "Invalid API code. Please check your credentials.",
-      "invalid_url": "Please enter a valid API endpoint URL. The placeholder URL cannot be used.",
-      "unknown": "Unexpected error occurred."
+      "cannot_connect": "The storm warning service cannot be reached. Please try again later.",
+      "no_daily_forecast": "This weather entity does not provide daily forecasts."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "weather_entity": "Weather entity (optional)",
+          "status_url": "Different address (optional)"
+        },
+        "data_description": {
+          "weather_entity": "Provides the four-day forecast for a display. It must support daily forecasts. Leave empty if you do not need a forecast.",
+          "status_url": "Only needed if you run your own Stormbeacon. Leave empty for the default."
+        }
+      }
     },
-    "abort": {
-      "already_configured": "Device is already configured."
+    "error": {
+      "cannot_connect": "The storm warning service cannot be reached. Please try again later.",
+      "no_daily_forecast": "This weather entity does not provide daily forecasts.",
+      "invalid_url": "Please enter a complete address starting with https://."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "west_status": {
+        "name": "West Status"
+      },
+      "center_status": {
+        "name": "Center Status"
+      },
+      "east_status": {
+        "name": "East Status"
+      },
+      "last_update": {
+        "name": "Last Update"
+      },
+      "west_wind_speed": {
+        "name": "West wind speed"
+      },
+      "west_wind_gust": {
+        "name": "West wind gust"
+      },
+      "west_wind_beaufort": {
+        "name": "West wind force"
+      },
+      "west_wind_direction": {
+        "name": "West wind direction"
+      },
+      "center_wind_speed": {
+        "name": "Center wind speed"
+      },
+      "center_wind_gust": {
+        "name": "Center wind gust"
+      },
+      "center_wind_beaufort": {
+        "name": "Center wind force"
+      },
+      "center_wind_direction": {
+        "name": "Center wind direction"
+      },
+      "east_wind_speed": {
+        "name": "East wind speed"
+      },
+      "east_wind_gust": {
+        "name": "East wind gust"
+      },
+      "east_wind_beaufort": {
+        "name": "East wind force"
+      },
+      "east_wind_direction": {
+        "name": "East wind direction"
+      },
+      "water_level": {
+        "name": "Water level"
+      },
+      "water_level_trend": {
+        "name": "Water level trend"
+      },
+      "water_level_history": {
+        "name": "Water level history"
+      },
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "visibility": {
+        "name": "Visibility"
+      },
+      "forecast": {
+        "name": "Forecast"
+      }
+    },
+    "binary_sensor": {
+      "west_warning": {
+        "name": "West Warning"
+      },
+      "center_warning": {
+        "name": "Center Warning"
+      },
+      "east_warning": {
+        "name": "East Warning"
+      },
+      "storm_warning": {
+        "name": "Storm Warning"
+      },
+      "strong_wind_warning": {
+        "name": "Strong Wind Warning"
+      }
     }
   }
-} 
+}

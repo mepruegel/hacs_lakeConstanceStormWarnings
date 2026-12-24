@@ -2,22 +2,125 @@
   "config": {
     "step": {
       "user": {
-        "title": "Bodensee Sturmwarnung",
-        "description": "Konfigurieren Sie die Bodensee Sturmwarnung Integration.",
+        "title": "Bodensee-Sturmwarnung",
+        "description": "Für Warnungen und Messwerte ist nichts einzustellen.",
         "data": {
-          "base_url": "Basis-URL",
-          "api_code": "API-Code"
+          "weather_entity": "Wetter-Entität (optional)"
+        },
+        "data_description": {
+          "weather_entity": "Liefert die Vier-Tage-Vorhersage für ein Display. Sie muss Tagesvorhersagen können. Leer lassen, wenn du keine Vorhersage brauchst."
         }
       }
     },
     "error": {
-      "cannot_connect": "Verbindung zur API fehlgeschlagen. Bitte überprüfen Sie die Basis-URL und den API-Code.",
-      "invalid_auth": "Ungültiger API-Code. Bitte überprüfen Sie Ihre Anmeldedaten.",
-      "invalid_url": "Bitte geben Sie eine gültige API-Endpunkt-URL ein. Die Platzhalter-URL kann nicht verwendet werden.",
-      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+      "cannot_connect": "Der Warndienst ist nicht erreichbar. Bitte später noch einmal versuchen.",
+      "no_daily_forecast": "Diese Wetter-Entität liefert keine Tagesvorhersage."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "weather_entity": "Wetter-Entität (optional)",
+          "status_url": "Abweichende Adresse (optional)"
+        },
+        "data_description": {
+          "weather_entity": "Liefert die Vier-Tage-Vorhersage für ein Display. Sie muss Tagesvorhersagen können. Leer lassen, wenn du keine Vorhersage brauchst.",
+          "status_url": "Nur nötig, wenn du ein eigenes Stormbeacon betreibst. Leer lassen für den Standard."
+        }
+      }
     },
-    "abort": {
-      "already_configured": "Gerät ist bereits konfiguriert."
+    "error": {
+      "cannot_connect": "Der Warndienst ist nicht erreichbar. Bitte später noch einmal versuchen.",
+      "no_daily_forecast": "Diese Wetter-Entität liefert keine Tagesvorhersage.",
+      "invalid_url": "Bitte eine vollständige Adresse eingeben, die mit https:// beginnt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "west_status": {
+        "name": "West Status"
+      },
+      "center_status": {
+        "name": "Center Status"
+      },
+      "east_status": {
+        "name": "East Status"
+      },
+      "last_update": {
+        "name": "Last Update"
+      },
+      "west_wind_speed": {
+        "name": "Windgeschwindigkeit West"
+      },
+      "west_wind_gust": {
+        "name": "Windböen West"
+      },
+      "west_wind_beaufort": {
+        "name": "Windstärke West"
+      },
+      "west_wind_direction": {
+        "name": "Windrichtung West"
+      },
+      "center_wind_speed": {
+        "name": "Windgeschwindigkeit Mitte"
+      },
+      "center_wind_gust": {
+        "name": "Windböen Mitte"
+      },
+      "center_wind_beaufort": {
+        "name": "Windstärke Mitte"
+      },
+      "center_wind_direction": {
+        "name": "Windrichtung Mitte"
+      },
+      "east_wind_speed": {
+        "name": "Windgeschwindigkeit Ost"
+      },
+      "east_wind_gust": {
+        "name": "Windböen Ost"
+      },
+      "east_wind_beaufort": {
+        "name": "Windstärke Ost"
+      },
+      "east_wind_direction": {
+        "name": "Windrichtung Ost"
+      },
+      "water_level": {
+        "name": "Pegel"
+      },
+      "water_level_trend": {
+        "name": "Pegeltrend"
+      },
+      "water_level_history": {
+        "name": "Pegelverlauf"
+      },
+      "water_temperature": {
+        "name": "Wassertemperatur"
+      },
+      "visibility": {
+        "name": "Sichtweite"
+      },
+      "forecast": {
+        "name": "Vorhersage"
+      }
+    },
+    "binary_sensor": {
+      "west_warning": {
+        "name": "West Warning"
+      },
+      "center_warning": {
+        "name": "Center Warning"
+      },
+      "east_warning": {
+        "name": "East Warning"
+      },
+      "storm_warning": {
+        "name": "Storm Warning"
+      },
+      "strong_wind_warning": {
+        "name": "Strong Wind Warning"
+      }
     }
   }
-} 
+}

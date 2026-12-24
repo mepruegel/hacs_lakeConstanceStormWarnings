@@ -1,21 +1,26 @@
 """Constants for the Lake Constance Storm Checker integration."""
+
+from __future__ import annotations
+
+from datetime import timedelta
+import logging
 from typing import Final
 
-# Domain
 DOMAIN: Final = "lake_constance_storm_checker"
+LOGGER = logging.getLogger(__package__)
 
-# Configuration keys
-CONF_BASE_URL: Final = "base_url"
-CONF_API_CODE: Final = "api_code"
+# Not copied into config entries, so a new address reaches everyone with an update.
+DEFAULT_STATUS_URL: Final = "https://stormbeacon.azurewebsites.net/api/v1/status"
 
-# Default values
-DEFAULT_SCAN_INTERVAL: Final = 300  # 5 minutes
-DEFAULT_BASE_URL: Final = "https://your-api-endpoint.com"
+CONF_WEATHER_ENTITY: Final = "weather_entity"
+CONF_STATUS_URL: Final = "status_url"
 
-# API constants
-PARTITION_KEY: Final = "lakeConstance"
-API_ENDPOINT: Final = "/api/get-latest-status"
+STATUS_INTERVAL: Final = timedelta(minutes=5)
+FORECAST_INTERVAL: Final = timedelta(hours=1)
 
-# Logging constants
-LOG_NAME: Final = "lake_constance_storm_checker"
-LOG_PREFIX: Final = "[Lake Constance Storm Checker]" 
+AREAS: Final = ("west", "center", "east")
+
+ATTRIBUTION: Final = (
+    "Quellen: Deutscher Wetterdienst (DWD), WSV/PEGELONLINE, "
+    "Gewässerkundlicher Dienst Bayern"
+)

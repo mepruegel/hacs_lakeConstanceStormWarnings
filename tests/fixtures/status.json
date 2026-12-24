@@ -1,0 +1,198 @@
+{
+ "lake": "bodensee",
+ "updated": "2026-12-24T00:10:00Z",
+ "checked_at": "2026-12-24T00:40:00Z",
+ "stale_after": "2026-12-24T01:40:00Z",
+ "areas": {
+  "west": {
+   "level": "storm",
+   "event": "STURM",
+   "severity": "Moderate",
+   "gusts": "<80 [km/h]",
+   "wind_direction": "south-west",
+   "since": "2026-12-24T00:10:00Z",
+   "wind": {
+    "speed_kmh": 46,
+    "beaufort": 6,
+    "direction_deg": 230,
+    "direction": "SW",
+    "gust_kmh": 71,
+    "measured_at": "2026-12-24T00:20:00Z",
+    "station": "Konstanz"
+   }
+  },
+  "center": {
+   "level": "strongwind",
+   "event": "STARKWIND",
+   "severity": "Minor",
+   "gusts": "<60 [km/h]",
+   "wind_direction": "south-west",
+   "since": "2026-12-23T22:51:00Z",
+   "wind": {
+    "speed_kmh": 33,
+    "beaufort": 5,
+    "direction_deg": 240,
+    "direction": "SW",
+    "gust_kmh": 52,
+    "measured_at": "2026-12-24T00:20:00Z",
+    "station": "Friedrichshafen"
+   }
+  },
+  "east": {
+   "level": "none",
+   "wind": {
+    "speed_kmh": 16,
+    "beaufort": 3,
+    "direction_deg": 260,
+    "direction": "W",
+    "gust_kmh": 24,
+    "measured_at": "2026-12-24T00:20:00Z",
+    "station": "Lindau"
+   }
+  }
+ },
+ "measurements": {
+  "visibility": {
+   "km": 65.2,
+   "measured_at": "2026-12-24T00:00:00Z",
+   "station": "Konstanz"
+  },
+  "water_level": {
+   "cm": 279,
+   "measured_at": "2026-12-24T00:30:00Z",
+   "station": "Konstanz",
+   "state": "normal",
+   "mean_cm": 341,
+   "mean_low_cm": 262,
+   "history_30d": [
+    {
+     "at": "2026-11-24T23:00:00Z",
+     "cm": 285
+    },
+    {
+     "at": "2026-11-25T23:00:00Z",
+     "cm": 285
+    },
+    {
+     "at": "2026-11-26T23:00:00Z",
+     "cm": 285
+    },
+    {
+     "at": "2026-11-27T23:00:00Z",
+     "cm": 284
+    },
+    {
+     "at": "2026-11-28T23:00:00Z",
+     "cm": 284
+    },
+    {
+     "at": "2026-11-29T23:00:00Z",
+     "cm": 284
+    },
+    {
+     "at": "2026-11-30T23:00:00Z",
+     "cm": 283
+    },
+    {
+     "at": "2026-12-01T23:00:00Z",
+     "cm": 283
+    },
+    {
+     "at": "2026-12-02T23:00:00Z",
+     "cm": 283
+    },
+    {
+     "at": "2026-12-03T23:00:00Z",
+     "cm": 282
+    },
+    {
+     "at": "2026-12-04T23:00:00Z",
+     "cm": 282
+    },
+    {
+     "at": "2026-12-05T23:00:00Z",
+     "cm": 282
+    },
+    {
+     "at": "2026-12-06T23:00:00Z",
+     "cm": 281
+    },
+    {
+     "at": "2026-12-07T23:00:00Z",
+     "cm": 281
+    },
+    {
+     "at": "2026-12-08T23:00:00Z",
+     "cm": 281
+    },
+    {
+     "at": "2026-12-09T23:00:00Z",
+     "cm": 280
+    },
+    {
+     "at": "2026-12-10T23:00:00Z",
+     "cm": 280
+    },
+    {
+     "at": "2026-12-11T23:00:00Z",
+     "cm": 280
+    },
+    {
+     "at": "2026-12-12T23:00:00Z",
+     "cm": 279
+    },
+    {
+     "at": "2026-12-13T23:00:00Z",
+     "cm": 279
+    },
+    {
+     "at": "2026-12-14T23:00:00Z",
+     "cm": 279
+    },
+    {
+     "at": "2026-12-15T23:00:00Z",
+     "cm": 278
+    },
+    {
+     "at": "2026-12-16T23:00:00Z",
+     "cm": 278
+    },
+    {
+     "at": "2026-12-17T23:00:00Z",
+     "cm": 278
+    },
+    {
+     "at": "2026-12-18T23:00:00Z",
+     "cm": 277
+    },
+    {
+     "at": "2026-12-19T23:00:00Z",
+     "cm": 277
+    },
+    {
+     "at": "2026-12-20T23:00:00Z",
+     "cm": 277
+    },
+    {
+     "at": "2026-12-21T23:00:00Z",
+     "cm": 276
+    },
+    {
+     "at": "2026-12-22T23:00:00Z",
+     "cm": 276
+    },
+    {
+     "at": "2026-12-23T23:00:00Z",
+     "cm": 276
+    }
+   ]
+  },
+  "water_temperature": [
+   {
+    "celsius": 6.1,
+    "measured_at": "2026-12-24T00:30:00Z",
+    "station": "Lindau"
+   }
+  ]
+ }
+}
