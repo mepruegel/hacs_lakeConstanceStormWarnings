@@ -4,16 +4,16 @@
 
 A Home Assistant custom component for monitoring storm warnings for Lake Constance (Bodensee) areas. This integration connects to the Lake Constance Storm Checker API to provide real-time storm warning information for the West, Center, and East areas of Lake Constance.
 
+> **Version 1.0.0 is being tested.** It needs no address or API code and adds wind, water level, water temperature, visibility and an optional forecast. In HACS, select the version `1.0.0-beta.1` to try it. [Description of the new version](https://github.com/mepruegel/hacs_lakeConstanceStormWarnings/tree/dev#readme)
+>
+> The text below describes version 0.0.7.
+
 ## Features
 
-- **Real-time Monitoring**: Automatically polls the API every 5 minutes (configurable)
+- **Real-time Monitoring**: Automatically polls the API every 5 minutes
 - **Multiple Sensors**: Status sensors for each area (West, Center, East)
 - **Binary Sensors**: Warning indicators for each area and global warnings
-- **Custom Names**: Option to customize area names
-- **Manual Refresh**: Service to manually refresh data
-- **Area Status Service**: Get current status for specific areas
-- **German & English Support**: Full translation support
-- **Secure Configuration**: Secure storage of API credentials
+- **German & English setup dialog**: Entity names and states are English only
 
 ## Installation
 
@@ -41,23 +41,6 @@ A Home Assistant custom component for monitoring storm warnings for Lake Constan
 4. Enter your configuration:
    - **Base URL**: The API base URL (e.g., `https://your-api-endpoint.com`)
    - **API Code**: Your authentication code for the API
-5. Configure additional options:
-   - **Update Interval**: How often to poll the API (default: 300 seconds)
-   - **Custom Names**: Optional custom names for each area
-
-### YAML Configuration
-
-```yaml
-# Example configuration.yaml entry
-lake_constance_storm_checker:
-  base_url: "https://your-api-endpoint.com"
-  api_code: "your-api-code-here"
-  scan_interval: 300  # 5 minutes
-  custom_names:
-    west: "Bodensee West"
-    center: "Bodensee Mitte"
-    east: "Bodensee Ost"
-```
 
 ## Entities
 
@@ -88,26 +71,6 @@ The API returns the following warning levels:
 - `UnknownStatus` - Unknown status (⚪)
 - `NoData` - No data available (⚪)
 - `Error` - Error occurred (🔴)
-
-## Services
-
-### Refresh Data
-
-Manually refresh the storm warning data:
-
-```yaml
-service: lake_constance_storm_checker.refresh
-```
-
-### Get Area Status
-
-Get the current status for a specific area:
-
-```yaml
-service: lake_constance_storm_checker.get_area_status
-data:
-  area: west  # Options: west, center, east
-```
 
 ## API Details
 
@@ -164,7 +127,6 @@ curl "https://your-api-endpoint.com/api/get-latest-status?code=YOUR_API_CODE&par
 1. Clone this repository
 2. Install development dependencies: `pip install -r requirements-dev.txt`
 3. Run tests: `pytest`
-4. Run linting: `pre-commit run --all-files`
 
 ### Contributing
 
