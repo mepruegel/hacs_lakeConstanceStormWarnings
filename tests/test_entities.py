@@ -73,13 +73,20 @@ async def test_ids_and_states_in_every_language(hass, mock_status, language):
         assert reg.unique_id == f"{DOMAIN}_{reg.entity_id.split('lake_constance_')[1]}"
 
 
-async def test_names(hass, mock_status):
-    hass.config.language = "de"
+@pytest.mark.parametrize(
+    ("language", "names"),
+    [
+        ("de", ("Status West", "Letzte Aktualisierung", "Warnung Mitte", "Sturmwarnung", "Starkwindwarnung", "Wassertemperatur")),
+        ("en", ("West Status", "Last Update", "Center Warning", "Storm Warning", "Strong Wind Warning", "Water temperature")),
+        ("fr", ("West Status", "Last Update", "Center Warning", "Storm Warning", "Strong Wind Warning", "Water temperature")),
+    ],
+)
+async def test_names(hass, mock_status, language, names):
+    hass.config.language = language
     await _setup(hass)
-    assert hass.states.get(P + "west_status").name == "Lake Constance West Status"
-    assert hass.states.get(P + "last_update").name == "Lake Constance Last Update"
-    assert hass.states.get(B + "strong_wind_warning").name == "Lake Constance Strong Wind Warning"
-    assert hass.states.get(P + "water_temperature").name == "Lake Constance Wassertemperatur"
+    ids = (P + "west_status", P + "last_update", B + "center_warning", B + "storm_warning",
+           B + "strong_wind_warning", P + "water_temperature")
+    assert [hass.states.get(i).name for i in ids] == [f"Lake Constance {n}" for n in names]
 
 
 async def test_attributes(hass, mock_status):

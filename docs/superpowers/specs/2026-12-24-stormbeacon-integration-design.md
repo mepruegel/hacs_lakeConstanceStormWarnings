@@ -32,7 +32,7 @@ Bis zum Release zeigt sie auf `https://stormbeacon.azurewebsites.net/api/v1/stat
 
 Entity-IDs sind in jeder HA-Sprache gleich.
 
-**Bestand:** `unique_id` ist `lake_constance_storm_checker_<key>`, Entity-ID `<domain>.lake_constance_<key>`, Name bleibt englisch.
+**Bestand:** `unique_id` ist `lake_constance_storm_checker_<key>`, Entity-ID `<domain>.lake_constance_<key>`, Anzeigenamen deutsch und englisch (geändert am 25.12.2026, vorher nur englisch).
 
 | Key | Zustand |
 |---|---|
@@ -61,4 +61,4 @@ Entity-IDs sind in jeder HA-Sprache gleich.
 
 ## Rahmen
 
-Mindestversion Home Assistant 2026.3 (Icons im Ordner `brand/`). Abruf alle 5 Minuten. Quellenangabe an allen Entitäten: DWD, WSV/PEGELONLINE, Gewässerkundlicher Dienst Bayern. Version `1.0.0b1` als Vorabversion, `1.0.0` erst nach bestandener Stufe 5 des Backends.
+Mindestversion Home Assistant 2026.3 (Icons im Ordner `brand/`). Abruf alle 5 Minuten. Quellenangabe an allen Entitäten: DWD, WSV/PEGELONLINE, Gewässerkundlicher Dienst Bayern. Version `1.0.0-beta.1` als Vorabversion, `1.0.0` erst nach bestandener Stufe 5 des Backends.

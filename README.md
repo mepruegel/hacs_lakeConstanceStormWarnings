@@ -16,7 +16,7 @@ The only question is an optional **weather entity**. It provides the four-day fo
 
 ## Entities
 
-The entity ids are the same in every language, so displays and automations can rely on them.
+The entity ids are the same in every language, so displays and automations can rely on them. See [Languages](#languages) for what is translated.
 
 | Entity | Value |
 |---|---|
@@ -34,6 +34,15 @@ The entity ids are the same in every language, so displays and automations can r
 | `sensor.lake_constance_forecast` | only with a weather entity, see below |
 
 If the data is outdated, the status is `UnknownStatus` and the warning binary sensors are `unknown`. **Neither means that there is no warning.** Measurements without a current value are unavailable.
+
+### Languages
+
+| | German | All other languages |
+|---|---|---|
+| Setup dialog, options and entity names | German | English |
+| Entity ids, device name (*Lake Constance*) | English | English |
+| Warning states such as `noWarning` | not translated, automations rely on them | not translated |
+| Text of the forecast sensor | German | German |
 
 ### Forecast format
 
@@ -56,9 +65,10 @@ If you rename an entity in Home Assistant, change its name here as well.
 
 ## Updating from 0.0.7
 
-Install the update and restart. Entities, their names and their states stay as they are; the address and API code are removed because they are no longer needed. Two things changed:
+Install the update and restart. Entity ids and states stay as they are; the address and API code are removed because they are no longer needed. Three things changed:
 
 - With outdated data the warning binary sensors are now `unknown` instead of `off`.
+- With German as language the display names are now German, e.g. *Warnung West* instead of *West Warning*.
 - The attribute `full_data` is gone. Use *Download diagnostics* instead.
 
 ## Sources

@@ -39,16 +39,16 @@
   "entity": {
     "sensor": {
       "west_status": {
-        "name": "West Status"
+        "name": "Status West"
       },
       "center_status": {
-        "name": "Center Status"
+        "name": "Status Mitte"
       },
       "east_status": {
-        "name": "East Status"
+        "name": "Status Ost"
       },
       "last_update": {
-        "name": "Last Update"
+        "name": "Letzte Aktualisierung"
       },
       "west_wind_speed": {
         "name": "Windgeschwindigkeit West"
@@ -107,19 +107,19 @@
     },
     "binary_sensor": {
       "west_warning": {
-        "name": "West Warning"
+        "name": "Warnung West"
       },
       "center_warning": {
-        "name": "Center Warning"
+        "name": "Warnung Mitte"
       },
       "east_warning": {
-        "name": "East Warning"
+        "name": "Warnung Ost"
       },
       "storm_warning": {
-        "name": "Storm Warning"
+        "name": "Sturmwarnung"
       },
       "strong_wind_warning": {
-        "name": "Strong Wind Warning"
+        "name": "Starkwindwarnung"
       }
     }
   }
